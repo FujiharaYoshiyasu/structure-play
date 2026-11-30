@@ -1069,7 +1069,7 @@ async function renderRankings(){
  if(rankCategory!=='cantilever'&&!portalOnlineAvailable){
   document.querySelectorAll('[data-rank-category]').forEach(btn=>{const active=btn.dataset.rankCategory===rankCategory;btn.classList.toggle('active',active);btn.setAttribute('aria-pressed',String(active))});
   const rows=portalLocalRanks()[rankCategory]||[];
-  document.getElementById('rankingContent').innerHTML='<div class="rank-empty">この部門は暫定的にこのブラウザ内だけの記録です。Worker新版を導入すると全端末共通になります。</div>'+
+  document.getElementById('rankingContent').innerHTML='<div class="rank-empty">この部門の共通ランキングはサーバーの更新後に利用できます。現在はこの端末内だけの暫定記録です。</div>'+
     (!rows.length?'<div class="rank-empty">記録なし</div>':`<table class="rank-table"><thead><tr><th>順位</th><th>ニックネーム</th><th>連続全問正解</th></tr></thead><tbody>${rows.slice(0,10).map((x,i)=>`<tr><td>${i+1}位</td><td>${HTML(x.name)}</td><td>${x.best}問</td></tr>`).join('')}</tbody></table>`);
   return;
  }
@@ -1084,7 +1084,7 @@ async function renderRankings(){
   const data=await api('/rankings?category='+encodeURIComponent(selected));
   if(version!==rankVersion)return;
   const rows=Array.isArray(data.rankings)?data.rankings.slice(0,10):[];
-  if(!rows.length){area.innerHTML=`<div class="rank-empty">${RANK_CATEGORY[selected]}：まだ記録がありません。${selected!=='cantilever'?'（出題機能は準備中）':''}</div>`;return;}
+  if(!rows.length){area.innerHTML=`<div class="rank-empty">${RANK_CATEGORY[selected]}：まだ記録がありません。</div>`;return;}
   area.innerHTML=`<table class="rank-table"><thead><tr><th scope="col">順位</th><th scope="col">ニックネーム</th><th scope="col">最高連続正解</th></tr></thead><tbody>${rows.map((r,i)=>`<tr class="${sessionStarted&&r.nickname===playerName?'rank-me':''}"><td>${i+1}位</td><td>${HTML(String(r.nickname||''))}</td><td>${Number(r.best_streak)||0} 問</td></tr>`).join('')}</tbody></table>`;
  }catch(e){if(version===rankVersion)area.innerHTML=`<div class="rank-empty">ランキングを取得できません。通信状況を確認してください。${HTML(e.message)}</div>`;}
 }
@@ -1496,7 +1496,7 @@ function renderPortalQuestion(payload,category,isOnline,serverId=''){
  const out=document.getElementById('score');out.hidden=true;out.innerHTML='';
  resetAnswerScroll();
  portalFeedbackStreak(portalState.streak,portalState.best);
- showStatus(isOnline?'オンライン採点・ランキング有効':'この部門は準備中のサーバーに対応していないため、暫定的に端末内で採点・記録しています。');
+ showStatus(isOnline?'オンライン採点・ランキング有効':'この部門の共通ランキングが未接続のため、現在はこの端末内だけで採点・記録しています。');
 }
 async function portalNewQuestion(category){
  if(portalBusy||!sessionStarted)return;
