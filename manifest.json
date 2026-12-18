@@ -1,0 +1,12 @@
+{
+  "name": "Structure & Play",
+  "short_name": "S&Play",
+  "start_url": "./",
+  "display": "browser",
+  "background_color": "#C0D4FE",
+  "theme_color": "#fffaf2",
+  "icons": [
+    { "src": "assets/icon-512.png", "sizes": "512x512", "type": "image/png" },
+    { "src": "assets/apple-touch-icon.png", "sizes": "180x180", "type": "image/png" }
+  ]
+}
