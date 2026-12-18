@@ -20,7 +20,18 @@ header{border-bottom:1px solid var(--edge)}header nav a{color:var(--green)}
 .cover-menu a:focus-visible,.site-back:focus-visible{outline:3px solid #177e96;outline-offset:2px}
 [hidden]{display:none!important}
 @media(max-width:480px){header nav a{padding:7px}}
-</style><section id="cover" class="cover-screen" aria-label="たわみ：止まり木チキンレース 表紙"><a class="site-back" href="../../">← STRUCTURE &amp; PLAYに戻る</a><div class="cover-shell"><small>STRUCTURE &amp; PLAY</small><canvas id="coverScene" aria-label="青と赤の鳥が川を挟んで向かい合うゲーム画面"></canvas><h1 class="cover-title">たわみ：止まり木チキンレース</h1><nav class="cover-menu" aria-label="メインメニュー"><a href="#battle">ゲームで対戦</a><a href="#learn">たわみを学ぶ</a></nav></div></section><header id="appHeader" hidden><strong>STRUCTURE &amp; PLAY</strong><nav><a href="#home">表紙</a><a href="#battle" id="battle">対戦</a><a href="#learn" id="learn">学習</a></nav></header><main id="appMain" hidden><small>構造力学Ⅰ　／　梁のたわみ</small><h1 id="title"></h1><p id="intro"></p><div class="grid"><section class="card field"><h2 id="scene"></h2><canvas id="view" aria-label="梁の変形前の位置を破線、変形後の位置を実線で示した図"></canvas><div class="stats"><span>最大たわみ<b id="delta"></b></span><span>左端からの位置<b id="pos"></b></span></div></section><section class="card"><h2 id="ctrl"></h2><label id="opponentField" hidden>対戦相手<select id="opponent"><option value="normal">CPU対戦（ふつう）</option><option value="exact">CPU対戦（正解）</option><option value="local">2人対戦</option></select></label><div id="params"></div><label>鳥の位置 <output id="loadpos"></output><input id="where" type="range" min="0" max="100" value="35"></label><div id="action"></div></section></div><footer>破線は変形前の梁。図のたわみは拡大表示しています。</footer><section class="card" id="quiz"></section><details id="theory"><summary>弾性曲線式で確かめる</summary><div id="math"></div></details></main>
+@media(max-width:720px){
+.game #riverControls{background:var(--paper);padding:12px 14px}
+.game #riverControls #order{width:100%;min-height:48px}
+.game #riverControls #action{display:grid;grid-template-columns:minmax(100px,0.8fr) minmax(130px,1.2fr);align-items:end;gap:10px}
+.game #riverControls #action label{margin:0;font-size:14px}
+.game.race-result #riverControls #action{grid-template-columns:1fr}
+.game #riverGoal{padding:0 14px}
+.game #riverGoal .ticket{margin:0;display:flex;align-items:center;justify-content:space-between;gap:8px}
+.game #riverGoal .ticket strong{font-size:23px}
+.game:not(.race-result) .field .stats,.game #ctrl{display:none}
+.game #opponentField{margin:0}
+}</style><section id="cover" class="cover-screen" aria-label="たわみ：止まり木チキンレース 表紙"><a class="site-back" href="../../">← STRUCTURE &amp; PLAYに戻る</a><div class="cover-shell"><small>STRUCTURE &amp; PLAY</small><canvas id="coverScene" aria-label="青と赤の鳥が川を挟んで向かい合うゲーム画面"></canvas><h1 class="cover-title">たわみ：止まり木チキンレース</h1><nav class="cover-menu" aria-label="メインメニュー"><a href="#battle">ゲームで対戦</a><a href="#learn">たわみを学ぶ</a></nav></div></section><header id="appHeader" hidden><strong>STRUCTURE &amp; PLAY</strong><nav><a href="#home">表紙</a><a href="#battle" id="battle">対戦</a><a href="#learn" id="learn">学習</a></nav></header><main id="appMain" hidden><small>構造力学Ⅰ　／　梁のたわみ</small><h1 id="title"></h1><p id="intro"></p><div class="grid"><section class="card field"><h2 id="scene"></h2><div id="riverGoal"></div><canvas id="view" aria-label="梁の変形前の位置を破線、変形後の位置を実線で示した図"></canvas><div id="riverControls"></div><div class="stats"><span>最大たわみ<b id="delta"></b></span><span>左端からの位置<b id="pos"></b></span></div></section><section class="card"><h2 id="ctrl"></h2><label id="opponentField" hidden>対戦相手<select id="opponent"><option value="normal">CPU対戦（ふつう）</option><option value="exact">CPU対戦（正解）</option><option value="local">2人対戦</option></select></label><div id="panelGoal"><div id="params"></div></div><div id="panelControls"><div id="placement"><label>鳥の位置 <output id="loadpos"></output><input id="where" type="range" min="0" max="100" value="35"></label><div id="action"></div></div></div></section></div><footer>破線は変形前の梁。図のたわみは拡大表示しています。</footer><section class="card" id="quiz"></section><details id="theory"><summary>弾性曲線式で確かめる</summary><div id="math"></div></details><details id="branchNotes" hidden><summary>枝の材質・断面と計算条件</summary><div id="branchBody"></div></details></main>
 <script>
 const el=id=>document.getElementById(id);
 const learningEI=160; // kN·m²
@@ -62,6 +73,16 @@ function state(){
 }
 const gameMm=n=>n.toFixed(4)+' mm';
 const mm=n=>n.toFixed(2)+' mm';
+const smallScreen=window.matchMedia('(max-width:720px)');
+function arrangeControls(){
+ const besideRiver=game&&smallScreen.matches;
+ for(const [id,destination] of [['placement',besideRiver?'riverControls':'panelControls'],['params',besideRiver?'riverGoal':'panelGoal']]){
+  const element=el(id),slot=el(destination);
+  if(element.parentElement!==slot)slot.append(element);
+ }
+ el('branchNotes').hidden=!game;
+}
+smallScreen.addEventListener('change',arrangeControls);
 function setup(){
  const onCover=!['#battle','#learn'].includes(location.hash);
  el('cover').hidden=!onCover;
@@ -71,7 +92,7 @@ function setup(){
  if(onCover){game=false;reveal=false;drawLanding(true);return;}
 
  game=location.hash==='#battle';round=turn=0;moves=[];score=[0,0];finished=reveal=false;answered=false;
- document.body.classList.toggle('game',game);['learn','battle'].forEach((v,i)=>el(v).classList.toggle('on',Boolean(i)===game));
+ arrangeControls();document.body.classList.toggle('game',game);['learn','battle'].forEach((v,i)=>el(v).classList.toggle('on',Boolean(i)===game));
  el('title').textContent=game?'たわみ：止まり木チキンレース':'たわみの止まり木';
  el('intro').textContent=game?'川面すれすれに鳥を止めよう。青と赤、どちらが濡れずに近づける？':'鳥を梁に止めてみよう。いちばん沈む場所は、鳥の真下かな？';
  el('ctrl').textContent=game?'作戦を決める':'梁を動かす';el('params').innerHTML=game?'':'<label>支点条件<select id="type"><option value="simple">単純梁</option><option value="cant">片持ち梁（左端固定）</option></select></label><label>スパン <output id="spanout"></output><input id="length" type="range" min="2" max="6" value="4" step=".5"></label><label>鳥の荷重 <output id="weightout"></output><input id="weight" type="range" min=".5" max="2" value="1" step=".5"></label>';
@@ -248,11 +269,13 @@ function recordLanding(positionMm){
  moves.push({positionMm,actual,wet:actual>target,error:Math.abs(actual-target)});
 }
 function battleUI(){
+ document.body.classList.toggle('race-result',reveal);
  el('opponent').disabled=!finished&&(round>0||moves.length>0);
  el('intro').textContent=opponent==='local'?'同じ端末で青、赤の順に着地点を決めよう。':'先手はあなた（青）、後手はCPU（赤）。水面ぎりぎりの着地点を狙おう。';
  const {L,P,target,safeStep}=rounds[round];
  const format=n=>gameMm(n/10000);
- el('params').innerHTML='<small>第 '+(round+1)+' ラウンド ／ 4</small><div class="ticket">梁から水面まで（目標たわみ）<strong>'+(target<=10000?(target/10000).toFixed(1):target/10000)+' mm'+'</strong></div><p>各岸で固定　L = '+(L/1000)+' m<br>集中荷重 P = '+P+' N<br>EI = '+gameEIKNm2+' kN·m²</p><details><summary>枝の材質と断面</summary><p>教材ではスギの枝を一様な中実丸棒とし、スギ製材の実測例を参考に曲げヤング係数 E = 7 GPa と仮定します。EI = 1 kN·m² に対応する断面二次モーメントは I = 10⁹/7,000 ≈ 142,857 mm⁴。I = πd⁴/64 より直径は約41.3 mmです。</p></details>';
+ el('params').innerHTML='<small>第 '+(round+1)+' ラウンド ／ 4</small><div class="ticket">梁から水面まで（目標たわみ）<strong>'+(target<=10000?(target/10000).toFixed(1):target/10000)+' mm'+'</strong></div>';
+ el('branchBody').innerHTML='<p>各岸で固定　L = '+(L/1000)+' m<br>集中荷重 P = '+P+' N<br>EI = '+gameEIKNm2+' kN·m²</p><p>教材ではスギの枝を一様な中実丸棒とし、スギ製材の実測例を参考に曲げヤング係数 E = 7 GPa と仮定します。EI = 1 kN·m² に対応する断面二次モーメントは I = 10⁹/7,000 ≈ 142,857 mm⁴。I = πd⁴/64 より直径は約41.3 mmです。</p>';
  el('action').innerHTML='<label>固定端からの位置（m） <input id="distanceM" type="number" inputmode="decimal" min="0" max="'+(L/1000)+'" step="0.1"></label><button class="primary" id="order"></button>';
  const entry=el('distanceM');entry.parentElement.hidden=reveal;entry.disabled=reveal;entry.value=(Number(el('where').value)/10).toFixed(1);
  entry.oninput=()=>{if(entry.value!==''&&entry.validity.valid)setPosition(entry.valueAsNumber*10)};
@@ -260,7 +283,7 @@ function battleUI(){
  const button=el('order');
  if(!reveal){
   el('quiz').innerHTML='<h2>勝敗の決め方</h2><p>梁をタップ・ドラッグするか、距離を0.1 m単位で入力。2羽とも位置を決めたら着地。足元のたわみが目標を超えると水ぬれです。乾いた鳥が優先。同じ状態なら水面との差が小さい方が勝ち、同じ差なら引き分けです。判定は0.0001 mm単位で、水面ぴったりはセーフ。</p>';
-  button.textContent=teams[turn]+'の着地点を決める';
+  button.textContent=teams[turn]+'の位置を確定';
   button.onclick=()=>{
    recordLanding(state().a);
    if(turn===0){
