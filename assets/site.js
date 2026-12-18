@@ -1,6 +1,7 @@
 /* サイトの公開ステータス: アプリを配置したら preparing → published に変更します。 */
 const APP_STATUS = {
   'moment-battle': 'published',
+  'perch-chicken-race': 'published',
   '765': 'published',
   'nqm': 'published',
   'frame-quiz': 'published',

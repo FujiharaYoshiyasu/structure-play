@@ -1,0 +1,303 @@
+<!doctype html><html lang="ja"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>たわみの止まり木 | STRUCTURE & PLAY</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f5f8f6;color:#183c37;font:16px/1.6 "Hiragino Kaku Gothic ProN",system-ui,sans-serif}header{background:#133e38;color:white;padding:16px max(5vw,16px);display:flex;align-items:center;justify-content:space-between;gap:12px}header strong{letter-spacing:.09em;font: bold 18px Georgia}nav{display:flex;gap:4px}a,button,select{font:inherit}nav a{color:white;text-decoration:none;padding:7px 13px;border-radius:20px}nav a.on{color:#173b35;background:#d9ef94}main{max-width:1060px;margin:auto;padding:34px 18px 60px}small{color:#527069;font-weight:700;letter-spacing:.1em}h1{font-size:clamp(32px,6vw,56px);line-height:1.2;margin:8px 0 12px;letter-spacing:-.055em}h2{font-size:21px;margin:0 0 14px}p{margin:8px 0 16px}.grid{display:grid;grid-template-columns:minmax(0,1.9fr) minmax(250px,1fr);gap:16px}.card,details{border:1px solid #c4d9d1;border-radius:18px;background:white;padding:20px;margin:12px 0}.field{background:#e4f2e7;padding:0;overflow:hidden}.field h2{padding:18px 20px 0;margin:0}canvas{width:100%;display:block;aspect-ratio:2.2}.stats{display:flex;gap:28px;padding:14px 20px;background:#d2e8d6}.stats b{font: bold 24px Georgia;display:block}label{display:block;margin-bottom:13px;font-weight:650}input,select{width:100%;accent-color:#18745b}select,button{border:1px solid #abc7b9;border-radius:10px;background:#f6faf6;color:#173d34;padding:9px 12px;min-height:44px;cursor:pointer}button:hover{background:#d9ebc7}.primary{background:#185c49;color:white}.primary:hover{background:#144838}output{float:right;font-weight:500}input{min-height:28px}.opts{display:flex;gap:8px;flex-wrap:wrap}summary{cursor:pointer;font-weight:bold}code{white-space:normal;overflow-wrap:anywhere}#feedback{font-weight:650}button:disabled{opacity:.65}footer{font-size:14px;color:#52685f;margin:8px 0}.game .field{background:#e7eef7}.game .stats{background:#d9e4f1}@media(max-width:720px){.grid{display:block}header{padding:10px}header strong{font-size:14px}nav a{padding:7px 10px}main{padding-top:22px}.card{margin:10px 0}.field{padding:0}}
+.ticket{background:#173e36;color:white;border-radius:12px;padding:10px 16px;margin-top:8px}.ticket strong{display:block;color:#e2eea3;font: bold 32px Georgia}.game canvas{touch-action:none;cursor:crosshair}.game input[type=number]{font:inherit;padding:7px;border:1px solid #abc7b9;border-radius:8px}.jackpot{display:inline-block;padding:8px 18px;background:#ffde75;border-radius:20px;color:#55340d;animation:pop .4s ease-out}@keyframes pop{50%{transform:scale(1.08)}}@media(prefers-reduced-motion:reduce){.jackpot{animation:none}}table{width:100%;border-collapse:collapse;text-align:left}td,th{padding:6px 2px;border-bottom:1px solid #d6e5dd}
+[hidden]{display:none!important}.game canvas{aspect-ratio:2}@media(max-width:600px){.game canvas{aspect-ratio:1.65}}
+:root{--page:linear-gradient(155deg,#e1f4fa,#edf7e6);--paper:#fffef7;--ink:#183c37;--edge:#a8cbbb;--green:#185c49}
+body{background:var(--page) fixed;color:var(--ink);min-height:100svh}
+header,.card,details{background:var(--paper);color:var(--ink);border-color:var(--edge)}
+header{border-bottom:1px solid var(--edge)}header nav a{color:var(--green)}
+.primary{background:var(--green)}
+.cover-screen{min-height:100svh;display:flex;flex-direction:column;padding:12px clamp(12px,4vw,40px) 22px}
+.site-back{align-self:flex-start;display:inline-flex;align-items:center;min-height:44px;padding:6px 14px;border-radius:12px;border:1px solid var(--edge);background:var(--paper);color:var(--green);font-weight:700;text-decoration:none}
+.cover-shell{width:min(100%,690px);margin:auto;box-sizing:border-box;padding:clamp(12px,3vw,24px);text-align:center;border:3px solid var(--edge);border-radius:24px;background:var(--paper);box-shadow:0 5px 0 #b4d1c3}
+#coverScene{width:100%;aspect-ratio:2.55;border-radius:16px;border:2px solid var(--edge);margin:8px 0 14px}
+.cover-title{font-size:clamp(26px,5.6vw,50px);margin:0 0 14px;color:var(--green)}
+.cover-menu{display:grid;gap:8px;max-width:340px;margin:auto}
+.cover-menu a{display:grid;place-items:center;min-height:47px;border:1px solid var(--edge);border-radius:11px;color:var(--green);background:#f6faf6;font-weight:750}
+.cover-menu a:first-child{background:var(--green);color:white}
+.cover-menu a:hover,.site-back:hover{filter:brightness(.95)}
+.cover-menu a:focus-visible,.site-back:focus-visible{outline:3px solid #177e96;outline-offset:2px}
+[hidden]{display:none!important}
+@media(max-width:480px){header nav a{padding:7px}}
+</style><section id="cover" class="cover-screen" aria-label="止まり木チキンレース 表紙"><a class="site-back" href="../../">← STRUCTURE &amp; PLAYに戻る</a><div class="cover-shell"><small>STRUCTURE &amp; PLAY</small><canvas id="coverScene" aria-label="青と赤の鳥が川を挟んで向かい合うゲーム画面"></canvas><h1 class="cover-title">止まり木チキンレース</h1><nav class="cover-menu" aria-label="メインメニュー"><a href="#battle">ゲームで対戦</a><a href="#learn">たわみを学ぶ</a></nav></div></section><header id="appHeader" hidden><strong>STRUCTURE &amp; PLAY</strong><nav><a href="#home">表紙</a><a href="#battle" id="battle">対戦</a><a href="#learn" id="learn">学習</a></nav></header><main id="appMain" hidden><small>構造力学Ⅰ　／　梁のたわみ</small><h1 id="title"></h1><p id="intro"></p><div class="grid"><section class="card field"><h2 id="scene"></h2><canvas id="view" aria-label="梁の変形前の位置を破線、変形後の位置を実線で示した図"></canvas><div class="stats"><span>最大たわみ<b id="delta"></b></span><span>左端からの位置<b id="pos"></b></span></div></section><section class="card"><h2 id="ctrl"></h2><label id="opponentField" hidden>対戦相手<select id="opponent"><option value="normal">CPU対戦（ふつう）</option><option value="exact">CPU対戦（正解）</option><option value="local">2人対戦</option></select></label><div id="params"></div><label>鳥の位置 <output id="loadpos"></output><input id="where" type="range" min="0" max="100" value="35"></label><div id="action"></div></section></div><footer>破線は変形前の梁。図のたわみは拡大表示しています。</footer><section class="card" id="quiz"></section><details id="theory"><summary>弾性曲線式で確かめる</summary><div id="math"></div></details></main>
+<script>
+const el=id=>document.getElementById(id);
+const learningEI=160; // kN·m²
+const gameEIKNm2=1;
+const gameEI=1e9*gameEIKNm2; // N·mm²
+const gameLoad=10; // N
+function deflection(type,L,P,a,x,EI=learningEI){
+ if(type==='cant')return P*(x<=a?x*x*(3*a-x):a*a*(3*x-a))/(6*EI);
+ const b=L-a;
+ return x<=a?P*b*x*(L*L-b*b-x*x)/(6*L*EI):P*a*(L-x)*(L*L-a*a-(L-x)**2)/(6*L*EI);
+}
+function peak(type,L,a){
+ if(type==='cant')return L;
+ return a<=L/2?L-Math.sqrt((L*L-a*a)/3):Math.sqrt((L*L-(L-a)**2)/3);
+}
+let game,round,turn,moves,score,finished,reveal,q=0,answered=false;
+let rounds=[];
+const kind=t=>t==='cant'?'片持ち梁':'単純梁';
+let teams=['青','赤'];
+let opponent='normal';
+const beamLengthMm=3000, stepMm=100, lastStep=beamLengthMm/stepMm;
+let landingStart=0,landingFrame=0;
+function makeRounds(){
+ const goals=Array.from({length:18},(_,i)=>5*(i+1));
+ const result=[];
+ while(result.length<4){
+  const target=goals.splice(Math.floor(Math.random()*goals.length),1)[0]*10000;
+  let safeStep=lastStep;
+  while(scoreUnits(beamLengthMm,gameLoad,safeStep*stepMm)>target)safeStep--;
+  result.push({L:beamLengthMm,P:gameLoad,target,safeStep});
+ }
+ return result;
+}
+function scoreUnits(L,P,a){return Math.round(10000*deflection('cant',L,P,a,a,gameEI));}
+function state(){
+ if(game){const {L,P}=rounds[round];return {type:'cant',L,P,a:Number(el('where').value)*stepMm};}
+ const L=Number(el('length').value);
+ return {type:el('type').value,L,P:Number(el('weight').value),a:L*el('where').value/100};
+}
+const gameMm=n=>n.toFixed(4)+' mm';
+const mm=n=>n.toFixed(2)+' mm';
+function setup(){
+ const onCover=!['#battle','#learn'].includes(location.hash);
+ el('cover').hidden=!onCover;
+ el('appHeader').hidden=onCover;
+ el('appMain').hidden=onCover;
+ window.scrollTo(0,0);
+ if(onCover){game=false;reveal=false;drawLanding(true);return;}
+
+ game=location.hash==='#battle';round=turn=0;moves=[];score=[0,0];finished=reveal=false;answered=false;
+ document.body.classList.toggle('game',game);['learn','battle'].forEach((v,i)=>el(v).classList.toggle('on',Boolean(i)===game));
+ el('title').textContent=game?'止まり木チキンレース':'たわみの止まり木';
+ el('intro').textContent=game?'川面すれすれに鳥を止めよう。青と赤、どちらが濡れずに近づける？':'鳥を梁に止めてみよう。いちばん沈む場所は、鳥の真下かな？';
+ el('ctrl').textContent=game?'作戦を決める':'梁を動かす';el('params').innerHTML=game?'':'<label>支点条件<select id="type"><option value="simple">単純梁</option><option value="cant">片持ち梁（左端固定）</option></select></label><label>スパン <output id="spanout"></output><input id="length" type="range" min="2" max="6" value="4" step=".5"></label><label>鳥の荷重 <output id="weightout"></output><input id="weight" type="range" min=".5" max="2" value="1" step=".5"></label>';
+ el('opponentField').hidden=!game;
+ if(game){
+  rounds=makeRounds();
+  teams=opponent==='local'?['青','赤']:['あなた','CPU'];
+  el('opponent').value=opponent;
+  el('opponent').onchange=()=>{
+   opponent=el('opponent').value;
+   if(finished)setup();else{teams=opponent==='local'?['青','赤']:['あなた','CPU'];battleUI();update();}
+  };
+ }
+ el('where').max=game?lastStep:100;
+ el('where').value=game?lastStep/2:35;el('theory').hidden=game;el('theory').open=false;
+ el('params').oninput=update;el('where').oninput=update; game?battleUI():quizUI();update();
+}
+function update(){if(!el('cover').hidden)return;let {type,L,P,a}=state(),x=game?a:peak(type,L,a),d=deflection(type,L,P,a,x,game?gameEI:learningEI);
+ if(game){el('delta').parentElement.firstChild.textContent='鳥の足元のたわみ';if(document.activeElement!==el('distanceM'))el('distanceM').value=(a/1000).toFixed(1);}else{el('delta').parentElement.firstChild.textContent='最大たわみ';}el('where').disabled=game&&(reveal||finished);el('loadpos').textContent=game?(a/1000).toFixed(1)+' m ('+a+' mm)':a.toFixed(2)+' m';el('scene').textContent=game?(reveal?teams[turn]+'の着地　':'')+kind(type)+'　L = '+(L/1000)+' m':'梁の変形';let masked=game&&!reveal;
+ el('delta').textContent=masked?'予想中':(game?gameMm(d):mm(d*1000));el('pos').textContent=masked?'予想中':!game&&d===0?'全区間':x.toFixed(2)+(game?' mm':' m');
+ if(!game){el('action').textContent='曲げ剛性 EI = 160 kN·m²';el('spanout').textContent=L+' m';el('weightout').textContent=P+' kN';}
+ const results=game&&reveal;
+ el('where').parentElement.hidden=results;
+ if(results){
+  el('scene').textContent='両岸からの着地';
+  el('delta').parentElement.firstChild.textContent='青の着地点';
+  el('pos').parentElement.firstChild.textContent='赤の着地点';
+  el('delta').textContent=(moves[0].positionMm/1000).toFixed(1)+' m';
+  el('pos').textContent=(moves[1].positionMm/1000).toFixed(1)+' m';
+ }else{el('pos').parentElement.firstChild.textContent=game?'固定端からの位置':'左端からの位置';}
+ draw(type,L,P,a,x,d,masked);
+}
+function draw(type,L,P,a,x,d,masked){
+ if(game&&reveal){drawLanding();return;}
+ const c=el('view'),w=c.clientWidth,h=c.clientHeight;if(!w||!h)return;
+ let ratio=devicePixelRatio||1;c.width=w*ratio;c.height=h*ratio;let g=c.getContext('2d');g.scale(ratio,ratio);
+ let left=34,right=w-34,base=h*.49,X=v=>left+(right-left)*v/L;
+ // One displacement scale throughout each beam configuration, including changes of P and a.
+ let ref=deflection(type,L,game?gameLoad:2,type==='cant'?L:L/2,type==='cant'?L:L/2,game?gameEI:learningEI);
+ let Y=v=>base+(masked?0:deflection(type,L,P,a,v,game?gameEI:learningEI)/ref*h*.27);
+ const line=(x1,y1,x2,y2,color,width=2)=>{g.strokeStyle=color;g.lineWidth=width;g.beginPath();g.moveTo(x1,y1);g.lineTo(x2,y2);g.stroke()};
+ g.fillStyle='#71948a44';for(let i=12;i<w;i+=18)for(let j=10;j<h;j+=18)g.fillRect(i,j,1.5,1.5);
+ if(game){
+  const waterY=base+rounds[round].target/10000/ref*h*.27;
+  const water=g.createLinearGradient(0,waterY,0,h);
+  water.addColorStop(0,'#85ddd9');water.addColorStop(1,'#369cae');
+  g.fillStyle=water;g.fillRect(0,waterY,w,h-waterY);
+  line(0,waterY,w,waterY,'#187c8c',2);
+  g.lineWidth=2;g.strokeStyle='#ceffff';
+  const drift=matchMedia('(prefers-reduced-motion: reduce)').matches?0:performance.now()/90;
+  for(let row=0;waterY+12+row*18<h;row++){
+   for(let i=-64;i<w+64;i+=64){
+    const sx=i+(drift+row*21)%64,sy=waterY+12+row*18;
+    g.beginPath();g.moveTo(sx,sy);g.quadraticCurveTo(sx+5,sy-3,sx+11,sy);g.stroke();
+   }
+  }
+ }
+ g.setLineDash([5,5]);line(left-8,base,right+8,base,'#738f83');g.setLineDash([]);
+ g.fillStyle='#526d63';if(type==='simple'){for(let s of [left,right]){g.beginPath();g.moveTo(s,base+4);g.lineTo(s-9,base+17);g.lineTo(s+9,base+17);g.fill()}for(let i of [-5,5]){g.beginPath();g.arc(right+i,base+21,3,0,Math.PI*2);g.fill()}}else{line(left,base-20,left,base+20,'#375e50',5);for(let k=-15;k<=20;k+=7)line(left-9,base+k+5,left,base+k-2,'#375e50')}
+ g.beginPath();for(let i=0;i<=160;i++){let v=L*i/160;i?g.lineTo(X(v),Y(v)):g.moveTo(X(v),Y(v))}g.strokeStyle='#244f41';g.lineWidth=6;g.stroke();
+ drawBird(g,X(a),Y(a),game&&turn===1?'#aa473b':'#225e70',1,1);
+ if(!masked&&d>0){g.fillStyle='#d78937';g.beginPath();g.arc(X(x),Y(x),5,0,7);g.fill()}
+ g.font='14px system-ui';g.fillStyle='#34584c';g.fillText(game?'0 mm':'0 m',left-8,h-10);g.textAlign='right';g.fillText(L+(game?' mm':' m'),right+8,h-10);
+}
+function drawBird(g,bx,by,ink,direction,size,tilt=0,wing=0){
+ const line=(x,y,u,v,color)=>{g.beginPath();g.strokeStyle=color;g.lineWidth=2;g.moveTo(x,y);g.lineTo(u,v);g.stroke()};
+ g.save();g.translate(bx,by);g.scale(direction*size,size);g.rotate(tilt);line(-4,-9,-4,-3,'#4b4230');line(4,-9,4,-3,'#4b4230');
+ g.fillStyle=ink;g.beginPath();g.moveTo(-8,-15);g.lineTo(-24,-27);g.lineTo(-18,-13);g.fill();g.beginPath();g.ellipse(-1,-18,16,11,-.18,0,7);g.fill();g.beginPath();g.arc(9,-28,10,0,7);g.fill();g.fillStyle='#f3bb52';g.beginPath();g.moveTo(17,-30);g.lineTo(25,-27);g.lineTo(17,-25);g.fill();g.fillStyle='#fff';g.beginPath();g.arc(12,-31,2,0,7);g.fill();g.fillStyle='#9cc9be';g.beginPath();g.ellipse(-4,-19,9,4,-.35+wing,0,7);g.fill();g.restore();
+}
+const descentMs=3500, reactionEndMs=6800;
+function startLanding(){
+ cancelAnimationFrame(landingFrame);
+ landingStart=performance.now();
+ function animate(){
+  if(!game||!reveal||matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+  drawLanding();
+  if(performance.now()-landingStart<reactionEndMs)landingFrame=requestAnimationFrame(animate);
+ }
+ landingFrame=requestAnimationFrame(animate);
+ el('scene').scrollIntoView({block:'nearest'});
+}
+function drawLanding(cover=false){
+ const sceneMoves=cover?[{positionMm:2100,actual:0,wet:false,error:0},{positionMm:2300,actual:0,wet:false,error:0}]:moves;
+ const sceneRound=cover?{L:beamLengthMm,P:gameLoad,target:550000}:rounds[round];
+ const canvas=el(cover?'coverScene':'view'),w=canvas.clientWidth,h=canvas.clientHeight;
+ if(!w||!h)return;
+ const ratio=devicePixelRatio||1;
+ if(canvas.width!==Math.round(w*ratio)||canvas.height!==Math.round(h*ratio)){
+  canvas.width=Math.round(w*ratio);canvas.height=Math.round(h*ratio);
+ }
+ const g=canvas.getContext('2d');g.setTransform(ratio,0,0,ratio,0,0);
+ g.clearRect(0,0,w,h);
+ const reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;
+ const elapsed=(cover||reduced)?reactionEndMs:Math.max(0,performance.now()-landingStart);
+ const t=Math.min(1,elapsed/descentMs);
+ const difference=raceDifference(sceneMoves);
+ const eased=t*t*(3-2*t),{L,P,target}=sceneRound;
+ const base=h*.32;
+ const maxDrop=Math.max(target/10000,...sceneMoves.map(m=>deflection('cant',L,P,m.positionMm,L,gameEI)));
+ const scale=h*.49/maxDrop;
+ const waterY=base+target/10000*scale, shore=32,run=w/2-shore-28;
+ g.fillStyle='#d6eef1';g.fillRect(0,0,w,h);
+ g.fillStyle='#76cdd4';g.fillRect(0,waterY,w,h-waterY);
+ for(let i=0;i<2;i++){
+  const sign=i===0?1:-1,anchor=i===0?shore:w-shore,m=sceneMoves[i];
+  const X=x=>anchor+sign*run*x/L;
+  const Y=x=>base+eased*scale*deflection('cant',L,P,m.positionMm,x,gameEI);
+  g.fillStyle='#48695b';g.fillRect(i===0?0:w-shore,base,shore,h-base);
+  g.strokeStyle='#729389';g.lineWidth=1;g.setLineDash([4,4]);g.beginPath();g.moveTo(anchor,base);g.lineTo(X(L),base);g.stroke();g.setLineDash([]);
+  const ink=i===0?'#19638b':'#b3493b';g.strokeStyle=ink;g.lineWidth=4;g.beginPath();
+  for(let j=0;j<=80;j++){const x=L*j/80;j?g.lineTo(X(x),Y(x)):g.moveTo(X(x),Y(x));}
+  g.stroke();
+  const winner=i===0?difference<0:difference>0;
+  const crossed=m.wet && eased*m.actual>=target;
+  const contact=m.wet?descentMs*(0.5-Math.sin(Math.asin(1-2*target/m.actual)/3)):Infinity;
+  const sinceContact=Math.max(0,elapsed-contact);
+  const celebration=winner && elapsed>=descentMs+800;
+  const happyTime=Math.max(0,elapsed-descentMs-800);
+  const jump=celebration&&!reduced&&happyTime<2400?Math.abs(Math.sin(Math.PI*happyTime/800)):0;
+  const droop=crossed&&!celebration?Math.min(1,sinceContact/280):0;
+  const shiver=reduced?0:droop*Math.sin(sinceContact/65)*Math.exp(-sinceContact/1200);
+  const bx=X(m.positionMm),by=Y(m.positionMm);
+  drawBird(g,bx+2*shiver,by-jump*16,ink,sign,Math.min(1,w/440),
+   droop*.36+shiver*.09-jump*.15,droop*.85-jump*1.2);
+  if(crossed&&!reduced&&sinceContact<700){
+   const phase=sinceContact/700;
+   g.fillStyle='#177baf';
+   for(let k=-2;k<=2;k++){
+    g.beginPath();g.arc(bx+k*11*phase,waterY-(1-Math.abs(k)*.12)*60*phase*(1-phase),2.8*(1-phase),0,Math.PI*2);g.fill();
+   }
+  }
+  g.textAlign=i===0?'left':'right';g.font='bold 15px system-ui';g.fillStyle=ink;
+  const status=crossed?'水ぬれ':t<1?'着地中':m.error===0?'水面ぴったり':'セーフ';
+  const badge=celebration?' ★':'';
+  if(!cover)g.fillText(teams[i]+'　'+status+badge,i===0?9:w-9,20);
+ }
+ g.fillStyle='rgba(30,154,185,.46)';g.fillRect(shore,waterY,w-2*shore,h-waterY);
+ g.strokeStyle='#197f92';g.lineWidth=2;g.beginPath();g.moveTo(shore,waterY);g.lineTo(w-shore,waterY);g.stroke();
+ g.strokeStyle='#ceffff';g.lineWidth=1.5;
+ const drift=matchMedia('(prefers-reduced-motion: reduce)').matches?0:performance.now()/100;
+ for(let j=0;waterY+10+j*15<h;j++)for(let k=0;k<w/58;k++){
+  const x=shore+(k*58+drift+j*17)%(w-2*shore),y=waterY+10+j*15;
+  g.beginPath();g.moveTo(x,y);g.quadraticCurveTo(x+4,y-2,Math.min(x+10,w-shore),y);g.stroke();
+ }
+}
+const questions=[
+ ['単純梁の中央に鳥が止まると、いちばんたわむのは？',['左支点','中央','右支点'],1,'両支点でたわみはゼロ。中央荷重では変形が左右対称になり、中央でたわみ角がゼロになります。'],
+ ['位置と梁を変えず、荷重を2倍にすると？',['同じ','2倍','4倍'],1,'弾性範囲では、同じ位置のたわみは荷重 P に比例します。'],
+ ['片持ち梁の途中に鳥が止まると、いちばんたわむのは？',['鳥の真下','固定端','自由端'],2,'鳥から先では曲げモーメントがゼロです。梁は鳥の位置での傾きを保って自由端まで下がります。'],
+ ['荷重・曲げ剛性・相対荷重位置を保ち、スパンを2倍にすると？',['2倍','4倍','8倍'],2,'相対位置 a/L が同じなら、最大たわみは L の3乗に比例します。']];
+function quizUI(){let [prompt,choices,answer,why]=questions[q];el('quiz').innerHTML='<small>予想クイズ　'+(q+1)+' / 4</small><h2>'+prompt+'</h2><div class="opts"></div><p id="feedback" aria-live="polite"></p>';
+ choices.forEach((s,i)=>{let b=document.createElement('button');b.textContent=s;el('quiz').querySelector('.opts').append(b);b.onclick=()=>{if(answered)return;answered=true;el('feedback').textContent=(i===answer?'正解！ ':'答えは「'+choices[answer]+'」。 ')+why;let next=document.createElement('button');next.textContent=q===3?'もう一度挑戦':'次の問題';next.onclick=()=>{q=(q+1)%4;answered=false;quizUI()};el('quiz').append(next)}});
+ el('math').innerHTML='<p>等断面・一定 EI の微小変形を仮定し、下向きのたわみ v を正とします。x は左端からの距離、a は荷重点、b = L − a です。</p><p><b>単純梁</b><br>x ≤ a：v = Pb x (L² − b² − x²)/(6LEI)<br>x ≥ a：v = Pa (L−x)[L² − a² − (L−x)²]/(6LEI)</p><p><b>片持ち梁</b><br>x ≤ a：v = Px²(3a−x)/(6EI)<br>x ≥ a：v = Pa²(3x−a)/(6EI)</p><b>例：片持ち梁の先端荷重（a = L）</b><ol><li>曲率：EI v″ = P(L−x)</li><li>積分：EI v′ = P(Lx−x²/2) + C₁<br>EI v = P(Lx²/2−x³/6) + C₁x + C₂</li><li>固定端の境界条件 v′(0) = 0、v(0) = 0 より C₁ = C₂ = 0。自由端では v(L) = PL³/(3EI)。</li></ol>';
+}
+function setPosition(ticks){
+ const limit=lastStep;
+ el('where').value=Math.max(0,Math.min(limit,Math.round(ticks)));
+ update();
+}
+function raceDifference(moves){
+ const [blue,red]=moves;
+ if(blue.wet!==red.wet)return blue.wet?1:-1;
+ return blue.error-red.error;
+}
+function cpuStep(safeStep){
+ if(opponent==='exact')return safeStep;
+ const offsets=[-2,-1,-1,0,0,1,2];
+ const offset=offsets[Math.floor(Math.random()*offsets.length)];
+ return Math.max(0,Math.min(lastStep,safeStep+offset));
+}
+function recordLanding(positionMm){
+ const {L,P,target}=rounds[round];
+ const actual=scoreUnits(L,P,positionMm);
+ moves.push({positionMm,actual,wet:actual>target,error:Math.abs(actual-target)});
+}
+function battleUI(){
+ el('opponent').disabled=!finished&&(round>0||moves.length>0);
+ el('intro').textContent=opponent==='local'?'同じ端末で青、赤の順に着地点を決めよう。':'先手はあなた（青）、後手はCPU（赤）。水面ぎりぎりの着地点を狙おう。';
+ const {L,P,target,safeStep}=rounds[round];
+ const format=n=>gameMm(n/10000);
+ el('params').innerHTML='<small>第 '+(round+1)+' ラウンド ／ 4</small><div class="ticket">梁から水面まで（目標たわみ）<strong>'+(target<=10000?(target/10000).toFixed(1):target/10000)+' mm'+'</strong></div><p>各岸で固定　L = '+(L/1000)+' m<br>集中荷重 P = '+P+' N<br>EI = '+gameEIKNm2+' kN·m²</p><details><summary>枝の材質と断面</summary><p>教材ではスギの枝を一様な中実丸棒とし、スギ製材の実測例を参考に曲げヤング係数 E = 7 GPa と仮定します。EI = 1 kN·m² に対応する断面二次モーメントは I = 10⁹/7,000 ≈ 142,857 mm⁴。I = πd⁴/64 より直径は約41.3 mmです。</p></details>';
+ el('action').innerHTML='<label>固定端からの位置（m） <input id="distanceM" type="number" inputmode="decimal" min="0" max="'+(L/1000)+'" step="0.1"></label><button class="primary" id="order"></button>';
+ const entry=el('distanceM');entry.parentElement.hidden=reveal;entry.disabled=reveal;entry.value=(Number(el('where').value)/10).toFixed(1);
+ entry.oninput=()=>{if(entry.value!==''&&entry.validity.valid)setPosition(entry.valueAsNumber*10)};
+ entry.onblur=()=>{setPosition(entry.value===''?Number(el('where').value):Number(entry.value)*10);entry.value=(Number(el('where').value)/10).toFixed(1)};
+ const button=el('order');
+ if(!reveal){
+  el('quiz').innerHTML='<h2>勝敗の決め方</h2><p>梁をタップ・ドラッグするか、距離を0.1 m単位で入力。2羽とも位置を決めたら着地。足元のたわみが目標を超えると水ぬれです。乾いた鳥が優先。同じ状態なら水面との差が小さい方が勝ち、同じ差なら引き分けです。判定は0.0001 mm単位で、水面ぴったりはセーフ。</p>';
+  button.textContent=teams[turn]+'の着地点を決める';
+  button.onclick=()=>{
+   recordLanding(state().a);
+   if(turn===0){
+    turn=1;
+    el('where').value=lastStep/2;
+    if(opponent!=='local')recordLanding(cpuStep(safeStep)*stepMm);
+   }
+   if(moves.length===2){
+    reveal=true;startLanding();finished=round===rounds.length-1;
+    const diff=raceDifference(moves);
+    if(diff!==0)score[diff<0?0:1]++;
+   }
+   battleUI();update();
+  };return;
+ }
+ const diff=raceDifference(moves);
+ const verdict=diff===0?'引き分け':teams[diff<0?0:1]+'の鳥が勝利！';
+ const rows=moves.map((m,i)=>'<tr><th>'+teams[i]+'</th><td>'+(m.positionMm/1000).toFixed(1)+'</td><td>'+format(m.actual)+'</td><td>'+format(m.error)+'<br>'+(m.wet?'水ぬれ':m.error===0?'水面ぴったり':'セーフ')+'</td></tr>').join('');
+ el('quiz').innerHTML='<div role="status"><h2>'+verdict+'</h2><table><tr><th>鳥</th><th>位置 (m)</th><th>足元のたわみ</th><th>水面との差</th></tr>'+rows+'</table><p>固定端から <b>'+(safeStep/10).toFixed(1)+' m</b> が、濡れずに置ける最も外側の位置です。鳥の位置を a とすると、足元のたわみは Pa³/(3EI) です。</p><b>'+ (finished?'最終成績':'ここまでの成績')+'　青 '+score[0]+' 勝 ／ 赤 '+score[1]+' 勝</b></div>';
+ const replay=document.createElement('button');replay.textContent='着地をもう一度見る';
+ replay.onclick=()=>{startLanding();update();};el('quiz').append(replay);
+ button.textContent=finished?'もう一度レース':'次のラウンドへ';
+ button.onclick=()=>{if(finished)return setup();round++;moves=[];turn=0;reveal=false;el('where').max=lastStep;el('where').value=lastStep/2;battleUI();update();};
+}
+function placeBird(e){
+ const rect=el('view').getBoundingClientRect();
+ setPosition((e.clientX-rect.left-34)/(rect.width-68)*lastStep);
+}
+el('view').onpointerdown=e=>{if(!game||reveal)return;el('view').setPointerCapture(e.pointerId);placeBird(e);};
+el('view').onpointermove=e=>{if(game&&!reveal&&el('view').hasPointerCapture(e.pointerId))placeBird(e);};
+// Refresh only the river diagram while the game is visible.
+setInterval(()=>{
+ if(!document.hidden&&!el('cover').hidden&&!matchMedia('(prefers-reduced-motion: reduce)').matches){drawLanding(true);return;}
+ if(!game||document.hidden||matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+ if(reveal){if(performance.now()-landingStart>=reactionEndMs)drawLanding();return;}
+ const {type,L,P,a}=state();
+ draw(type,L,P,a,a,deflection(type,L,P,a,a,gameEI),!reveal);
+},100);
+window.addEventListener('hashchange',setup);window.addEventListener('resize',()=>el('cover').hidden?update():drawLanding(true));setup();
+</script></html>
