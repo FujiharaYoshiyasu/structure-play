@@ -1,13 +1,14 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 255" aria-hidden="true">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="76 -36 492 328" aria-hidden="true">
         <defs>
           <linearGradient id="title-sky" x2="0" y2="1"><stop stop-color="#90dcff"/><stop offset="1" stop-color="#effde9"/></linearGradient>
         </defs>
-        <rect width="640" height="255" fill="url(#title-sky)" rx="24"/>
+        <rect x="76" y="-36" width="492" height="328" fill="url(#title-sky)"/>
         <circle cx="539" cy="46" r="31" fill="#ffe17c"/>
-        <path d="M0 214 Q100 182 200 223 T440 220 T640 215V255H0Z" fill="#8fe0a0"/>
-        <path d="M0 180Q75 162 124 182V255H0ZM516 182Q575 166 640 180V255H516Z" fill="#60c57c"/>
+        <path d="M0 214 Q100 182 200 223 T440 220 T640 215V292H0Z" fill="#8fe0a0"/>
+        <path d="M0 130H145L141 184L149 231L136 292H0ZM497 140H640V292H505L499 225L505 188Z" fill="#60c57c"/>
         <rect x="105" y="90" width="430" height="18" rx="7" fill="#bf854b" stroke="#81512c" stroke-width="4"/>
-        <path d="M108 108l-15 22h30zM532 108l-15 22h30z" fill="#419975"/>
+        <path d="M108 108l-15 22h30zM532 108l-15 22h30z" fill="#206e63"/>
+        <g fill="#f3faf4" stroke="#206e63" stroke-width="2"><circle cx="524" cy="135" r="4"/><circle cx="540" cy="135" r="4"/></g>
         <path d="M228 108V190M272 108V190M380 108V190M424 108V190" stroke="#987048" stroke-width="4"/>
         <rect x="215" y="189" width="70" height="10" rx="5" fill="#bd8a50"/>
         <rect x="367" y="189" width="70" height="10" rx="5" fill="#bd8a50"/>
